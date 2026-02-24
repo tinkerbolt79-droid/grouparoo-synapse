@@ -1,0 +1,50 @@
+{
+  "name": "grouparoo-synapse-project",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Grouparoo project with custom Azure Synapse integration",
+  "license": "MIT",
+  "dependencies": {
+    "@grouparoo/bigquery": "^0.9.0",
+    "@grouparoo/calculated-property": "^0.9.0",
+    "@grouparoo/core": "^0.9.0",
+    "@grouparoo/csv": "^0.9.0",
+    "@grouparoo/dbt": "^0.9.0",
+    "@grouparoo/facebook": "^0.9.0",
+    "@grouparoo/google-sheets": "^0.9.0",
+    "@grouparoo/marketo": "^0.9.0",
+    "@grouparoo/mongo": "^0.9.0",
+    "@grouparoo/mysql": "^0.9.0",
+    "@grouparoo/postgres": "^0.9.0",
+    "@grouparoo/redshift": "^0.9.0",
+    "@grouparoo/salesforce": "^0.9.0",
+    "@grouparoo/snowflake": "^0.9.0",
+    "@grouparoo/ui-enterprise": "0.9.0",
+    "@pmalla/synapse": "file:./plugins/synapse"
+  },
+  "devDependencies": {
+    "@grouparoo/ui-config": "0.9.0"
+  },
+  "scripts": {
+    "start": "cd node_modules/@grouparoo/core && ./bin/start",
+    "dev": "cd node_modules/@grouparoo/core && ./bin/dev"
+  },
+  "grouparoo": {
+    "plugins": [
+      "@pmalla/synapse",
+      "@grouparoo/postgres",
+      "@grouparoo/mysql",
+      "@grouparoo/bigquery",
+      "@grouparoo/salesforce",
+      "@grouparoo/marketo",
+      "@grouparoo/dbt",
+      "@grouparoo/facebook",
+      "@grouparoo/google-sheets",
+      "@grouparoo/mongo",
+      "@grouparoo/redshift",
+      "@grouparoo/snowflake",
+      "@grouparoo/csv",
+      "@grouparoo/calculated-property"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+exports.exportArrayProperties = async () => {
+  return [];
+};

@@ -1,0 +1,14 @@
+**\node_modules
+npm-debug.log
+**\.DS_Store
+.git
+.env
+.gitignore
+Dockerfile
+docker-compose.yml
+dist
+**\coverage
+.dockerignore
+.podmanignore
+.idea
+.vscode

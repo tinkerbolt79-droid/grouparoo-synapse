@@ -1,0 +1,15 @@
+node_modules
+.DS_Store
+.env
+npm-debug.log
+.idea
+.vscode
+*.log
+dist
+build
+.next
+.cache
+.npm
+package-lock.json
+# Ignore Grouparoo local data if any
+.grouparoo

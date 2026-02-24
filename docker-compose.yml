@@ -1,0 +1,79 @@
+services:
+  redis:
+    container_name: grouparoo_redis
+    image: redis
+    restart: always
+    networks:
+      - grouparoo_backend
+
+  db:
+    container_name: grouparoo_db
+    image: postgres:13
+    restart: always
+    env_file:
+      - .env
+    networks:
+      - grouparoo_backend
+    volumes:
+      - "postgres-data:/var/lib/postgresql/data"
+
+  mssql:
+    container_name: grouparoo_mssql
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    restart: always
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "Password123!", "-Q", "SELECT 1"]
+      interval: 5s
+      retries: 10
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Password123!"
+      MSSQL_PID: "Express"
+    networks:
+      - grouparoo_backend
+    ports:
+      - 1433:1433
+
+  grouparoo-web:
+    build: .
+    restart: always
+    ports:
+      - 3000:3000
+    env_file:
+      - .env
+    environment:
+      WEB_SERVER: "true"
+      WORKERS: 0
+    depends_on:
+      - db
+      - redis
+      - mssql
+#    command: ["sh", "./scripts/wait-for-db.sh"]
+    networks:
+      - grouparoo_frontend
+      - grouparoo_backend
+
+  grouparoo-worker:
+    build: .
+    restart: always
+    env_file:
+      - .env
+    environment:
+      WEB_SERVER: "false"
+      WORKERS: 10
+    depends_on:
+      - db
+      - redis
+      - mssql
+      - grouparoo-web
+#    command: ["sh", "./scripts/wait-for-db.sh"]
+    networks:
+      - grouparoo_frontend
+      - grouparoo_backend
+
+networks:
+  grouparoo_frontend:
+  grouparoo_backend:
+
+volumes:
+  postgres-data:
