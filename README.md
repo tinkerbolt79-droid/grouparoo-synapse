@@ -134,17 +134,6 @@ You can run Grouparoo entirely in containers (recommended), or run the Node proc
   - Worker: `docker compose logs -f grouparoo-worker`
   - DBs: `docker compose logs -f db` / `docker compose logs -f redis` / `docker compose logs -f mssql`
 
-## Troubleshooting
-
-- “Add App” or “Plugins” not visible  
-  - Ensure [config/](file:///Users/pmalla/git/grouparoo-synapse/config) is empty and you’re not mounting code-config files.
-- MSSQL not ready  
-  - The MSSQL container may take ~30–60s. Check logs: `docker compose logs -f mssql`.
-- Redis/Postgres connectivity  
-  - Verify `REDIS_URL` and `DATABASE_URL` in .env; ensure containers are up.
-- Rebuild for plugin changes  
-  - The container needs a rebuild to pick up local plugin edits.
-
 ## Notes for Contributors
 
 - The plugin registers itself at boot via an ActionHero initializer: [plugin.js](file:///Users/pmalla/git/grouparoo-synapse/plugins/synapse/initializers/plugin.js).
